@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "midsummer",
+  "name": "Midsummer Bonfire",
+  "description": "Low summer sun, wildflowers, green meadow, and a warm bonfire with dusk-readable panel surfaces.",
+  "author": "master3395",
+  "version": "1.1.0",
+  "tokens": {
+    "accent": "#9f3f08",
+    "accent_focus": "#7f3005",
+    "radius_px": 15,
+    "density": "comfortable",
+    "font_scale": 1.02
+  },
+  "background": {
+    "color_mode": "dark",
+    "body": "linear-gradient(165deg, rgba(33,47,63,0.76) 0%, rgba(86,55,43,0.72) 58%, rgba(28,66,48,0.78) 100%)",
+    "sidebar": "linear-gradient(180deg, rgba(28,42,55,0.96) 0%, rgba(24,62,45,0.96) 100%)",
+    "surface": "#1d2c37",
+    "canvas": "#263b46",
+    "surface_soft": "#304d50",
+    "ink": "#fff8e7",
+    "muted": "#c8d1c7",
+    "hairline": "#54706d",
+    "preview": "linear-gradient(135deg, #344b60 0%, #dc7f36 48%, #265b42 100%)",
+    "image": "assets/bg.webp",
+    "preview_image": "assets/preview.webp"
+  },
+  "animation": {
+    "css": "animation.css",
+    "grant_plugin": "cpn-themes-premium-pack",
+    "label": "Animated bonfire embers",
+    "purchase_url": "https://shop.newstargeted.com/shop/product/cpn-themes-premium-pack",
+    "delivery": "protected-api"
+  }
+}

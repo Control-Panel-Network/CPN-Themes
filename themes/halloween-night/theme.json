@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "halloween-night",
+  "name": "Halloween Night",
+  "description": "Midnight purple and charcoal with pumpkin-orange focus cues, tuned for long, readable admin sessions.",
+  "author": "master3395",
+  "version": "1.1.0",
+  "tokens": {
+    "accent": "#b54708",
+    "accent_focus": "#8f3405",
+    "radius_px": 12,
+    "density": "comfortable",
+    "font_scale": 1.02
+  },
+  "background": {
+    "color_mode": "dark",
+    "body": "linear-gradient(155deg, rgba(11,7,18,0.82) 0%, rgba(35,15,51,0.80) 62%, rgba(75,28,8,0.70) 100%)",
+    "sidebar": "linear-gradient(180deg, rgba(14,8,23,0.97) 0%, rgba(34,14,47,0.96) 100%)",
+    "surface": "#100a19",
+    "canvas": "#1b1028",
+    "surface_soft": "#281638",
+    "ink": "#fff7ed",
+    "muted": "#cdbbd8",
+    "hairline": "#503363",
+    "preview": "linear-gradient(135deg, #0d0815 0%, #3c1b55 58%, #b94708 82%, #f28c28 100%)",
+    "image": "assets/bg.webp",
+    "preview_image": "assets/preview.webp"
+  },
+  "animation": {
+    "css": "animation.css",
+    "grant_plugin": "cpn-themes-premium-pack",
+    "label": "Animated bats and ember glow",
+    "purchase_url": "https://shop.newstargeted.com/shop/product/cpn-themes-premium-pack",
+    "delivery": "protected-api"
+  }
+}

@@ -167,14 +167,237 @@ def brushed(img):
     return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
 
 
-def make_preview(bg: Image.Image) -> Image.Image:
+def summer_horizon(img):
+    """Paint a clear sun, sea, and sand scene without night-sky motifs."""
+    w, h = img.size
+    overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    sun = (1030, 150)
+    for angle in range(0, 360, 30):
+        dx, dy = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+        draw.line(
+            [(sun[0] + dx * 90, sun[1] + dy * 90), (sun[0] + dx * 125, sun[1] + dy * 125)],
+            fill=(255, 191, 55, 130),
+            width=7,
+        )
+    draw.ellipse([945, 65, 1115, 235], fill=(255, 198, 62, 210))
+    draw.rectangle([0, 315, w, h], fill=(13, 133, 158, 150))
+    draw.polygon([(0, 545), (360, 500), (820, 560), (w, 515), (w, h), (0, h)], fill=(238, 199, 126, 235))
+    for row in range(6):
+        y = 340 + row * 34
+        points = []
+        for x in range(-20, w + 20, 12):
+            points.append((x, y + math.sin((x / 72) + row * 0.7) * 7))
+        draw.line(points, fill=(224, 252, 250, 115), width=3)
+    return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+
+
+def winter_festive(img, seed=111, flakes=150):
+    """Paint snowfall, decorated evergreens, lights, and gifts."""
+    rnd = random.Random(seed)
+    w, h = img.size
+    overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    draw.polygon([(0, 550), (240, 490), (510, 555), (810, 500), (w, 545), (w, h), (0, h)], fill=(224, 239, 238, 175))
+    for _ in range(flakes):
+        x, y = rnd.randrange(w), rnd.randrange(h)
+        r = rnd.choice([1, 1, 2, 2, 3])
+        a = rnd.randrange(70, 180)
+        draw.ellipse([x - r, y - r, x + r, y + r], fill=(245, 250, 255, a))
+    for x, base_y, size in [(220, 570, 190), (1010, 565, 235), (820, 565, 145)]:
+        draw.rectangle([x - 10, base_y - 40, x + 10, base_y + 30], fill=(92, 55, 34, 210))
+        for tier in range(3):
+            top = base_y - size + tier * 55
+            half = size * (0.33 + tier * 0.15)
+            draw.polygon([(x, top), (x - half, top + 130), (x + half, top + 130)], fill=(10, 91 - tier * 8, 65, 235))
+        for ox, oy, color in [(-38, -118, (198, 45, 62, 230)), (28, -78, (241, 195, 72, 230)), (-12, -38, (238, 238, 220, 220))]:
+            draw.ellipse([x + ox - 7, base_y + oy - 7, x + ox + 7, base_y + oy + 7], fill=color)
+    for x, color in [(455, (165, 34, 53, 230)), (540, (213, 160, 52, 230))]:
+        draw.rounded_rectangle([x, 500, x + 72, 565], radius=6, fill=color)
+        draw.rectangle([x + 31, 500, x + 41, 565], fill=(246, 225, 160, 220))
+        draw.rectangle([x, 526, x + 72, 536], fill=(246, 225, 160, 220))
+    return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+
+
+def halloween_scene(img):
+    """Paint pumpkins, bats, orange glow, and purple mist."""
+    w, h = img.size
+    overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    for y, alpha in [(430, 42), (500, 35), (570, 28)]:
+        points = []
+        for x in range(-30, w + 30, 18):
+            points.append((x, y + math.sin(x / 90 + y) * 20))
+        draw.line(points, fill=(150, 73, 214, alpha), width=24)
+    for x, y, scale in [(170, 150, 1.0), (430, 240, 0.7), (760, 135, 0.55), (1030, 255, 0.8)]:
+        draw.polygon(
+            [
+                (x - 22 * scale, y),
+                (x, y - 8 * scale),
+                (x + 22 * scale, y),
+                (x + 8 * scale, y + 4 * scale),
+                (x, y + 14 * scale),
+                (x - 8 * scale, y + 4 * scale),
+            ],
+            fill=(5, 3, 10, 210),
+        )
+    draw.rectangle([0, 570, w, h], fill=(8, 5, 12, 150))
+    for x, y, size in [(240, 505, 95), (600, 535, 72), (965, 490, 112)]:
+        for offset in (-0.32, 0, 0.32):
+            draw.ellipse(
+                [x - size * 0.55 + offset * size, y - size * 0.5, x + size * 0.55 + offset * size, y + size * 0.5],
+                fill=(216 - int(abs(offset) * 60), 83, 12, 235),
+            )
+        draw.rectangle([x - 7, y - size * 0.68, x + 7, y - size * 0.44], fill=(72, 83, 35, 230))
+        draw.polygon([(x - 35, y - 10), (x - 12, y - 2), (x - 28, y + 9)], fill=(255, 205, 71, 220))
+        draw.polygon([(x + 35, y - 10), (x + 12, y - 2), (x + 28, y + 9)], fill=(255, 205, 71, 220))
+    return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+
+
+def thanksgiving_table(img):
+    """Paint a harvest table with wheat, cranberries, squash, and a roast platter."""
+    w, h = img.size
+    overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    draw.rectangle([0, 485, w, h], fill=(92, 46, 22, 220))
+    draw.ellipse([360, 500, 930, 650], fill=(238, 206, 153, 225))
+    draw.ellipse([470, 450, 820, 610], fill=(139, 66, 24, 245))
+    draw.ellipse([430, 492, 535, 565], fill=(157, 76, 26, 245))
+    draw.ellipse([760, 492, 865, 565], fill=(157, 76, 26, 245))
+    for x, y in [(925, 520), (965, 555), (1010, 512), (1050, 558), (1100, 525)]:
+        draw.ellipse([x - 12, y - 12, x + 12, y + 12], fill=(157, 31, 62, 235))
+    for x in (170, 205, 240):
+        draw.line([(x, 590), (x + 75, 330)], fill=(226, 168, 60, 210), width=4)
+        for step in range(5):
+            yy = 365 + step * 37
+            xx = x + 65 - step * 11
+            draw.ellipse([xx - 5, yy - 14, xx + 7, yy + 14], fill=(239, 185, 71, 205))
+    for x, color in [(1040, (204, 100, 19, 235)), (1140, (228, 143, 28, 230))]:
+        draw.ellipse([x - 60, 420, x + 60, 535], fill=color)
+        draw.rectangle([x - 6, 398, x + 6, 430], fill=(63, 91, 40, 220))
+    return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+
+
+def spring_scene(img, seed=151):
+    rnd = random.Random(seed)
+    overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    draw.rectangle([0, 475, 1280, 720], fill=(91, 160, 98, 125))
+    for _ in range(42):
+        x, y = rnd.randrange(40, 1240), rnd.randrange(300, 650)
+        color = rnd.choice([(244, 139, 177, 205), (255, 211, 105, 210), (178, 126, 214, 190), (255, 247, 234, 220)])
+        for angle in range(0, 360, 72):
+            dx, dy = math.cos(math.radians(angle)) * 11, math.sin(math.radians(angle)) * 11
+            draw.ellipse([x + dx - 7, y + dy - 7, x + dx + 7, y + dy + 7], fill=color)
+        draw.ellipse([x - 5, y - 5, x + 5, y + 5], fill=(239, 178, 45, 230))
+    return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+
+
+def autumn_woods(img, seed=161):
+    rnd = random.Random(seed)
+    overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    for x in (130, 370, 690, 1010, 1190):
+        draw.rectangle([x - 18, 110, x + 22, 720], fill=(78, 42, 27, 170))
+        draw.line([(x, 290), (x - 90, 190)], fill=(78, 42, 27, 150), width=16)
+        draw.line([(x, 245), (x + 105, 145)], fill=(78, 42, 27, 150), width=14)
+    palette = [(224, 111, 21), (179, 52, 36), (240, 166, 35), (119, 78, 31)]
+    for _ in range(105):
+        x, y = rnd.randrange(20, 1260), rnd.randrange(50, 620)
+        rw, rh = rnd.randrange(5, 12), rnd.randrange(10, 22)
+        draw.polygon([(x, y - rh), (x + rw, y), (x, y + rh), (x - rw, y)], fill=(*rnd.choice(palette), rnd.randrange(110, 210)))
+    return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+
+
+def fireworks(img, seed=171):
+    rnd = random.Random(seed)
+    overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    for cx, cy, color in [(240, 220, (239, 189, 74)), (680, 145, (92, 197, 255)), (1020, 285, (224, 92, 140))]:
+        for angle in range(0, 360, 12):
+            length = rnd.randrange(70, 155)
+            dx, dy = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+            draw.line([(cx + dx * 24, cy + dy * 24), (cx + dx * length, cy + dy * length)], fill=(*color, 180), width=3)
+            draw.ellipse([cx + dx * length - 3, cy + dy * length - 3, cx + dx * length + 3, cy + dy * length + 3], fill=(*color, 225))
+    return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+
+
+def easter_scene(img):
+    overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    draw.rectangle([0, 515, 1280, 720], fill=(127, 185, 125, 125))
+    for x, color, stripe in [(250, (245, 183, 199, 230), (255, 244, 197, 210)), (570, (183, 167, 229, 230), (246, 224, 189, 210)), (900, (158, 211, 220, 230), (255, 243, 181, 210))]:
+        draw.ellipse([x - 75, 360, x + 75, 600], fill=color)
+        draw.arc([x - 65, 410, x + 65, 515], 10, 170, fill=stripe, width=13)
+        draw.arc([x - 65, 440, x + 65, 545], 190, 350, fill=stripe, width=13)
+    for x, y in [(110, 245), (420, 190), (760, 245), (1100, 170)]:
+        for angle in range(0, 360, 72):
+            dx, dy = math.cos(math.radians(angle)) * 18, math.sin(math.radians(angle)) * 18
+            draw.ellipse([x + dx - 11, y + dy - 11, x + dx + 11, y + dy + 11], fill=(250, 179, 200, 190))
+        draw.ellipse([x - 7, y - 7, x + 7, y + 7], fill=(238, 182, 59, 220))
+    return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+
+
+def midsummer_scene(img):
+    overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    draw.ellipse([955, 315, 1135, 495], fill=(255, 180, 62, 190))
+    draw.rectangle([0, 460, 1280, 720], fill=(53, 104, 72, 150))
+    draw.line([(520, 610), (735, 510)], fill=(92, 52, 28, 230), width=28)
+    draw.line([(735, 610), (520, 510)], fill=(92, 52, 28, 230), width=28)
+    draw.polygon([(630, 545), (570, 625), (620, 685), (665, 615)], fill=(235, 82, 24, 230))
+    draw.polygon([(640, 500), (610, 610), (660, 650), (695, 590)], fill=(255, 177, 42, 235))
+    for x, color in [(125, (244, 204, 63, 220)), (250, (236, 134, 174, 215)), (850, (199, 164, 232, 210)), (1170, (248, 231, 207, 220))]:
+        draw.line([(x, 650), (x, 520)], fill=(61, 120, 70, 210), width=4)
+        for angle in range(0, 360, 60):
+            dx, dy = math.cos(math.radians(angle)) * 14, math.sin(math.radians(angle)) * 14
+            draw.ellipse([x + dx - 8, 510 + dy - 8, x + dx + 8, 510 + dy + 8], fill=color)
+    return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+
+
+def make_preview(bg: Image.Image, tid: str) -> Image.Image:
     w, h = bg.size
-    top = int(h * 0.18)
-    crop = bg.crop((0, top, w, top + int(h * 0.42)))
+    scene_tops = {
+        "summer-coast": 40,
+        "winter-christmas": 200,
+        "halloween-night": 170,
+        "thanksgiving-harvest": 280,
+        "spring-bloom": 240,
+        "autumn-leaves": 100,
+        "new-year": 20,
+        "easter": 190,
+        "midsummer": 250,
+    }
+    seasonal = tid in scene_tops
+    top = scene_tops.get(tid, int(h * 0.18))
+    crop_height = 391 if seasonal else int(h * 0.42)
+    crop = bg.crop((0, top, w, min(h, top + crop_height)))
     return crop.resize((720, 220), Image.Resampling.LANCZOS)
 
 
 def build(tid: str) -> Image.Image:
+    if tid == "summer-coast":
+        base = linear_base((1280, 720), (147, 220, 229), (255, 224, 153), 175)
+        return summer_horizon(noise(base, 7, 111))
+    if tid == "winter-christmas":
+        base = vignette(noise(linear_base((1280, 720), (5, 37, 45), (18, 75, 64), 165), 8, 121), 0.4)
+        return winter_festive(base)
+    if tid == "halloween-night":
+        base = vignette(noise(linear_base((1280, 720), (12, 7, 19), (45, 19, 62), 160), 11, 131), 0.55)
+        return halloween_scene(base)
+    if tid == "thanksgiving-harvest":
+        base = vignette(noise(linear_base((1280, 720), (255, 242, 204), (173, 83, 30), 155), 10, 141), 0.24)
+        return thanksgiving_table(base)
+    if tid == "spring-bloom":
+        return spring_scene(noise(linear_base((1280, 720), (239, 252, 235), (165, 219, 181), 175), 6, 151))
+    if tid == "autumn-leaves":
+        return autumn_woods(vignette(noise(linear_base((1280, 720), (238, 181, 82), (117, 54, 28), 165), 10, 161), 0.3))
+    if tid == "new-year":
+        return fireworks(vignette(noise(linear_base((1280, 720), (4, 10, 28), (22, 18, 62), 170), 6, 171), 0.42))
+    if tid == "easter":
+        return easter_scene(noise(linear_base((1280, 720), (250, 239, 247), (208, 235, 222), 175), 5, 181))
+    if tid == "midsummer":
+        return midsummer_scene(noise(linear_base((1280, 720), (246, 170, 95), (67, 87, 118), 170), 7, 191))
     if tid == "arctic-mint":
         return dots(
             vignette(noise(linear_base((1280, 720), (240, 253, 250), (204, 251, 241), 180), 12, 11), 0.25),
@@ -233,6 +456,15 @@ def main() -> None:
             "ocean-blue",
             "sandstone-ops",
             "slate-pro",
+            "summer-coast",
+            "winter-christmas",
+            "halloween-night",
+            "thanksgiving-harvest",
+            "spring-bloom",
+            "autumn-leaves",
+            "new-year",
+            "easter",
+            "midsummer",
         ]
     ):
         out_dir = ROOT / tid / "assets"
@@ -241,7 +473,7 @@ def main() -> None:
         bg = build(tid)
         bg = bg.filter(ImageFilter.GaussianBlur(radius=0.6))
         bg = ImageEnhance.Contrast(bg).enhance(1.05)
-        preview = make_preview(bg)
+        preview = make_preview(bg, tid)
         bg_path = out_dir / "bg.webp"
         prev_path = out_dir / "preview.webp"
         bg.save(bg_path, "WEBP", quality=78, method=6)

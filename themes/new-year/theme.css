@@ -1,0 +1,3 @@
+/* New Year Celebration: crisp midnight glass with bright celebration detail */
+.panel-layout { position: relative; z-index: 1; }
+.sidebar { backdrop-filter: blur(11px) saturate(1.1); }

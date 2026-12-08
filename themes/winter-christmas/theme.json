@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "winter-christmas",
+  "name": "Winter Christmas",
+  "description": "Snowy evergreen night with restrained cranberry and gold accents for a festive, readable workspace.",
+  "author": "master3395",
+  "version": "1.1.0",
+  "tokens": {
+    "accent": "#a61f3d",
+    "accent_focus": "#86162f",
+    "radius_px": 14,
+    "density": "comfortable",
+    "font_scale": 1.02
+  },
+  "background": {
+    "color_mode": "dark",
+    "body": "linear-gradient(155deg, rgba(4,27,34,0.78) 0%, rgba(5,48,42,0.80) 58%, rgba(60,12,25,0.70) 100%)",
+    "sidebar": "linear-gradient(180deg, rgba(4,34,37,0.96) 0%, rgba(37,13,22,0.96) 100%)",
+    "surface": "#061f25",
+    "canvas": "#0b2d31",
+    "surface_soft": "#123a3a",
+    "ink": "#f7fbf8",
+    "muted": "#b9d1cc",
+    "hairline": "#35635d",
+    "preview": "linear-gradient(135deg, #05252b 0%, #0b5b4b 52%, #8f1831 78%, #e6b84a 100%)",
+    "image": "assets/bg.webp",
+    "preview_image": "assets/preview.webp"
+  },
+  "animation": {
+    "css": "animation.css",
+    "grant_plugin": "cpn-themes-premium-pack",
+    "label": "Animated snowfall and lights",
+    "purchase_url": "https://shop.newstargeted.com/shop/product/cpn-themes-premium-pack",
+    "delivery": "protected-api"
+  }
+}

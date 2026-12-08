@@ -1,0 +1,3 @@
+/* Spring Bloom: airy garden color behind stable, readable panel chrome */
+.panel-layout { position: relative; z-index: 1; }
+.sidebar { backdrop-filter: blur(10px) saturate(1.05); }
