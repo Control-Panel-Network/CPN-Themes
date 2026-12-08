@@ -59,6 +59,23 @@ def main() -> int:
         data = json.loads(manifest_path.read_text(encoding="utf-8"))
         require(data.get("id") == theme_id, f"{theme_id}: manifest id mismatch", errors)
         require(data.get("author") == "master3395", f"{theme_id}: author must be master3395", errors)
+        animation = data.get("animation", {})
+        require(animation.get("css") == "animation.css", f"{theme_id}: animation.css metadata missing", errors)
+        require(
+            animation.get("grant_plugin") == "cpn-themes-premium-pack",
+            f"{theme_id}: animation grant must use the premium pack",
+            errors,
+        )
+        require(
+            animation.get("purchase_url") == "https://shop.newstargeted.com/shop/product/cpn-themes-premium-pack",
+            f"{theme_id}: animation purchase URL is invalid",
+            errors,
+        )
+        require(
+            animation.get("delivery") == "protected-api",
+            f"{theme_id}: paid animation must use protected API delivery",
+            errors,
+        )
         tokens = data.get("tokens", {})
         background = data.get("background", {})
         for field in ("accent", "accent_focus"):
@@ -88,6 +105,12 @@ def main() -> int:
                     hashes[digest] = theme_id
 
         css = css_path.read_text(encoding="utf-8").lower() if css_path.is_file() else ""
+        animation_path = folder / "animation.css"
+        require(
+            not animation_path.exists(),
+            f"{theme_id}: paid animation CSS must not be published in the free catalog",
+            errors,
+        )
         for forbidden in ("@import", "javascript:", "url(http://", "url(https://", "url(data:"):
             require(forbidden not in css, f"{theme_id}: unsafe CSS contains {forbidden}", errors)
 

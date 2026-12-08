@@ -4,7 +4,7 @@
   "name": "Spring Bloom",
   "description": "Fresh meadow green, flowering color, and soft daylight with grounded high-contrast controls.",
   "author": "master3395",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "tokens": {
     "accent": "#2f6d46",
     "accent_focus": "#245438",
@@ -25,5 +25,12 @@
     "preview": "linear-gradient(135deg, #f8fff4 0%, #a8d7ad 58%, #e887ad 100%)",
     "image": "assets/bg.webp",
     "preview_image": "assets/preview.webp"
+  },
+  "animation": {
+    "css": "animation.css",
+    "grant_plugin": "cpn-themes-premium-pack",
+    "label": "Animated drifting pollen",
+    "purchase_url": "https://shop.newstargeted.com/shop/product/cpn-themes-premium-pack",
+    "delivery": "protected-api"
   }
 }

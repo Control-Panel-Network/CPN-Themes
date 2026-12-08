@@ -4,7 +4,7 @@
   "name": "Halloween Night",
   "description": "Midnight purple and charcoal with pumpkin-orange focus cues, tuned for long, readable admin sessions.",
   "author": "master3395",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "tokens": {
     "accent": "#b54708",
     "accent_focus": "#8f3405",
@@ -25,5 +25,12 @@
     "preview": "linear-gradient(135deg, #0d0815 0%, #3c1b55 58%, #b94708 82%, #f28c28 100%)",
     "image": "assets/bg.webp",
     "preview_image": "assets/preview.webp"
+  },
+  "animation": {
+    "css": "animation.css",
+    "grant_plugin": "cpn-themes-premium-pack",
+    "label": "Animated bats and ember glow",
+    "purchase_url": "https://shop.newstargeted.com/shop/product/cpn-themes-premium-pack",
+    "delivery": "protected-api"
   }
 }
