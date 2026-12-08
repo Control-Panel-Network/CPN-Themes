@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "spring-bloom",
+  "name": "Spring Bloom",
+  "description": "Fresh meadow green, flowering color, and soft daylight with grounded high-contrast controls.",
+  "author": "master3395",
+  "version": "1.0.0",
+  "tokens": {
+    "accent": "#2f6d46",
+    "accent_focus": "#245438",
+    "radius_px": 16,
+    "density": "comfortable",
+    "font_scale": 1.02
+  },
+  "background": {
+    "color_mode": "light",
+    "body": "linear-gradient(180deg, rgba(247,253,244,0.86) 0%, rgba(218,241,221,0.82) 100%)",
+    "sidebar": "linear-gradient(180deg, rgba(252,255,249,0.96) 0%, rgba(225,243,226,0.96) 100%)",
+    "surface": "#f4fbf1",
+    "canvas": "#ffffff",
+    "surface_soft": "#dcefdc",
+    "ink": "#193c27",
+    "muted": "#52705c",
+    "hairline": "#afd2b4",
+    "preview": "linear-gradient(135deg, #f8fff4 0%, #a8d7ad 58%, #e887ad 100%)",
+    "image": "assets/bg.webp",
+    "preview_image": "assets/preview.webp"
+  }
+}

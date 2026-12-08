@@ -37,6 +37,6 @@ Background colors/gradients must be hex colors or CSS gradients. External image 
 
 ## Catalog
 
-See `catalog.json` for the indexed theme list (14 packages).
+See `catalog.json` for the indexed theme list (19 packages).
 
 Author for packages in this repo: **master3395**. Panel UI must use CPN branding only.

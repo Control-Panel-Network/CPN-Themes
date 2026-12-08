@@ -6,8 +6,8 @@
   "author": "master3395",
   "version": "1.0.0",
   "tokens": {
-    "accent": "#f28c28",
-    "accent_focus": "#ffad4d",
+    "accent": "#b54708",
+    "accent_focus": "#8f3405",
     "radius_px": 12,
     "density": "comfortable",
     "font_scale": 1.02
