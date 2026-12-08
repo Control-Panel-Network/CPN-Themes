@@ -167,6 +167,84 @@ def brushed(img):
     return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
 
 
+def summer_horizon(img):
+    """Add a warm sun, sea horizon, and restrained wave highlights."""
+    w, h = img.size
+    overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    draw.ellipse([w - 350, 60, w - 130, 280], fill=(255, 196, 74, 145))
+    draw.rectangle([0, int(h * 0.62), w, h], fill=(8, 118, 142, 100))
+    for row in range(7):
+        y = int(h * 0.64) + row * 32
+        points = []
+        for x in range(-20, w + 20, 12):
+            points.append((x, y + math.sin((x / 72) + row * 0.7) * 7))
+        draw.line(points, fill=(224, 252, 250, 65), width=3)
+    return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+
+
+def snowfall(img, seed=111, flakes=170):
+    """Layer subtle snow and a few geometric festive stars."""
+    rnd = random.Random(seed)
+    w, h = img.size
+    overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    for _ in range(flakes):
+        x, y = rnd.randrange(w), rnd.randrange(h)
+        r = rnd.choice([1, 1, 2, 2, 3])
+        a = rnd.randrange(70, 180)
+        draw.ellipse([x - r, y - r, x + r, y + r], fill=(245, 250, 255, a))
+    for x, y in [(160, 130), (1010, 110), (1110, 420), (380, 520)]:
+        draw.line([(x - 11, y), (x + 11, y)], fill=(238, 193, 92, 130), width=2)
+        draw.line([(x, y - 11), (x, y + 11)], fill=(238, 193, 92, 130), width=2)
+    return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+
+
+def halloween_mist(img):
+    """Add moonlight, purple mist, and understated angular silhouettes."""
+    w, h = img.size
+    overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    draw.ellipse([w - 310, 55, w - 105, 260], fill=(255, 171, 64, 115))
+    draw.ellipse([w - 265, 40, w - 75, 235], fill=(22, 12, 32, 90))
+    for y, alpha in [(430, 42), (500, 35), (570, 28)]:
+        points = []
+        for x in range(-30, w + 30, 18):
+            points.append((x, y + math.sin(x / 90 + y) * 20))
+        draw.line(points, fill=(150, 73, 214, alpha), width=24)
+    for x, y, scale in [(180, 170, 1.0), (430, 260, 0.7), (760, 150, 0.55)]:
+        draw.polygon(
+            [
+                (x - 22 * scale, y),
+                (x, y - 8 * scale),
+                (x + 22 * scale, y),
+                (x + 8 * scale, y + 4 * scale),
+                (x, y + 14 * scale),
+                (x - 8 * scale, y + 4 * scale),
+            ],
+            fill=(8, 5, 14, 105),
+        )
+    return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+
+
+def harvest_leaves(img, seed=141, count=34):
+    """Add elegant drifting leaves and wheat-gold highlights."""
+    rnd = random.Random(seed)
+    w, h = img.size
+    overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    palette = [(217, 119, 6), (190, 52, 74), (245, 158, 11), (120, 53, 15)]
+    for _ in range(count):
+        x, y = rnd.randrange(20, w - 20), rnd.randrange(20, h - 20)
+        rw, rh = rnd.randrange(7, 16), rnd.randrange(14, 28)
+        color = (*rnd.choice(palette), rnd.randrange(65, 135))
+        draw.ellipse([x - rw, y - rh, x + rw, y + rh], fill=color)
+        draw.line([(x, y - rh), (x, y + rh)], fill=(255, 237, 191, 70), width=1)
+    for x in [110, 150, 190]:
+        draw.line([(x, h), (x + 55, h - 230)], fill=(245, 180, 75, 90), width=3)
+    return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+
+
 def make_preview(bg: Image.Image) -> Image.Image:
     w, h = bg.size
     top = int(h * 0.18)
@@ -175,6 +253,23 @@ def make_preview(bg: Image.Image) -> Image.Image:
 
 
 def build(tid: str) -> Image.Image:
+    if tid == "summer-coast":
+        base = linear_base((1280, 720), (255, 239, 183), (27, 154, 170), 160)
+        base = radial_blob(base, (1080, 130), 260, (255, 201, 88), 0.28)
+        return summer_horizon(noise(base, 7, 111))
+    if tid == "winter-christmas":
+        base = vignette(noise(linear_base((1280, 720), (5, 37, 45), (9, 68, 61), 165), 8, 121), 0.48)
+        base = radial_blob(base, (180, 80), 290, (190, 30, 45), 0.18)
+        base = radial_blob(base, (1040, 610), 360, (238, 193, 92), 0.12)
+        return snowfall(base)
+    if tid == "halloween-night":
+        base = vignette(noise(linear_base((1280, 720), (12, 7, 19), (45, 19, 62), 160), 11, 131), 0.55)
+        base = radial_blob(base, (1050, 150), 300, (234, 88, 12), 0.18)
+        return halloween_mist(base)
+    if tid == "thanksgiving-harvest":
+        base = vignette(noise(linear_base((1280, 720), (255, 242, 204), (146, 64, 14), 155), 10, 141), 0.3)
+        base = radial_blob(base, (1050, 90), 300, (190, 52, 74), 0.2)
+        return harvest_leaves(base)
     if tid == "arctic-mint":
         return dots(
             vignette(noise(linear_base((1280, 720), (240, 253, 250), (204, 251, 241), 180), 12, 11), 0.25),
@@ -233,6 +328,10 @@ def main() -> None:
             "ocean-blue",
             "sandstone-ops",
             "slate-pro",
+            "summer-coast",
+            "winter-christmas",
+            "halloween-night",
+            "thanksgiving-harvest",
         ]
     ):
         out_dir = ROOT / tid / "assets"

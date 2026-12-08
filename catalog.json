@@ -11,6 +11,10 @@
     { "id": "graphite-terminal", "path": "themes/graphite-terminal" },
     { "id": "sandstone-ops", "path": "themes/sandstone-ops" },
     { "id": "aurora-teal", "path": "themes/aurora-teal" },
-    { "id": "copper-circuit", "path": "themes/copper-circuit" }
+    { "id": "copper-circuit", "path": "themes/copper-circuit" },
+    { "id": "summer-coast", "path": "themes/summer-coast" },
+    { "id": "winter-christmas", "path": "themes/winter-christmas" },
+    { "id": "halloween-night", "path": "themes/halloween-night" },
+    { "id": "thanksgiving-harvest", "path": "themes/thanksgiving-harvest" }
   ]
 }

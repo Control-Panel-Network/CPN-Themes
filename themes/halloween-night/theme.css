@@ -1,0 +1,3 @@
+/* Halloween Night: atmospheric depth with stable high-contrast controls */
+.panel-layout { position: relative; z-index: 1; }
+.sidebar { backdrop-filter: blur(10px) saturate(1.12); }
